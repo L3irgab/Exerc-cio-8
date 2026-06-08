@@ -5,8 +5,6 @@ class Tree:
     def __init__(self):
         self.raiz = None
 
-    # ── utilidades ─────────────────────────────────────────────────────────
-
     def _altura(self, no):
         if no is None:
             return 0
@@ -21,7 +19,6 @@ class Tree:
             return 0
         return self._altura(no.filho_esquerdo) - self._altura(no.filho_direito)
 
-    # ── rotações ───────────────────────────────────────────────────────────
 
     def _rotacao_direita(self, y):
         x = y.filho_esquerdo
@@ -53,31 +50,25 @@ class Tree:
         no.filho_direito = self._rotacao_direita(no.filho_direito)
         return self._rotacao_esquerda(no)
 
-    # ── balanceamento ──────────────────────────────────────────────────────
 
     def _balancear(self, no):
         self._atualizar_altura(no)
         fb = self._fator_balanceamento(no)
 
-        # Caso esquerda-esquerda
         if fb > 1 and self._fator_balanceamento(no.filho_esquerdo) >= 0:
             return self._rotacao_direita(no)
 
-        # Caso esquerda-direita
         if fb > 1 and self._fator_balanceamento(no.filho_esquerdo) < 0:
             return self._rotacao_esquerda_direita(no)
 
-        # Caso direita-direita
         if fb < -1 and self._fator_balanceamento(no.filho_direito) <= 0:
             return self._rotacao_esquerda(no)
 
-        # Caso direita-esquerda
         if fb < -1 and self._fator_balanceamento(no.filho_direito) > 0:
             return self._rotacao_direita_esquerda(no)
 
         return no
 
-    # ── inserção ───────────────────────────────────────────────────────────
 
     def _inserir(self, no, valor):
         if no is None:
@@ -88,14 +79,12 @@ class Tree:
         elif valor > no.dado:
             no.filho_direito = self._inserir(no.filho_direito, valor)
         else:
-            return no  # valor duplicado
-
+            return no 
         return self._balancear(no)
 
     def inserir(self, valor):
         self.raiz = self._inserir(self.raiz, valor)
 
-    # ── travessias ─────────────────────────────────────────────────────────
 
     def _pos_order(self, no):
         if no is None:
